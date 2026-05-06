@@ -15,7 +15,6 @@ Route::controller(FrontController::class)->group(function () {
 });
 
 
-
 // Dashboard Admin
 Route::middleware('auth')->controller(dashboardAdminController::class)->group(function () {
     Route::get('/dashboard', 'index')->name('dashboard');

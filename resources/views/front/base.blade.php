@@ -26,13 +26,13 @@
 
         <!-- Desktop Menu -->
         <div class="hidden md:flex gap-8 text-gray-600">
-            <a href="#" class="text-primary">Home</a>
+            <a href="{{ route('front.index') }}" class="text-primary">Home</a>
             <a href="#most-popular" class="hover:text-primary hover:transition-colors duration-300">Most Popular</a>
             <a href="#categories" class="hover:text-primary hover:transition-colors duration-300">Category</a>
             <a href="#guide" class="hover:text-primary hover:transition-colors duration-300">Borrowing Guide</a>
         </div>
 
-        <a href="#" class="hidden md:block text-primary">Login Admin</a>
+        <a href="{{ route('dashboard') }}" class="hidden md:block text-primary">Login Admin</a>
 
         <!-- Hamburger -->
         <button id="menuBtn" class="md:hidden text-primary text-2xl">
@@ -46,7 +46,7 @@
             <a href="#most-popular" class="hover:text-primary hover:transition-colors duration-300">Most Popular</a>
             <a href="#categories" class="hover:text-primary hover:transition-colors duration-300">Category</a>
             <a href="#guide" class="hover:text-primary hover:transition-colors duration-300">Borrowing Guide</a>
-            <a href="#" class="hover:text-primary hover:transition-colors duration-300">Login Admin</a>
+            <a href="{{ route('dashboard') }}" class="hover:text-primary hover:transition-colors duration-300">Login Admin</a>
         </div>
 
     </nav>

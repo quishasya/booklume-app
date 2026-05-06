@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Books - Booklume</title>
+    <title>Detail sndiri</title>
 
     <!-- Tailwind CSS -->
     <link href="src/output.css" rel="stylesheet">
@@ -18,109 +18,146 @@
     @vite(['resources/css/app.css', 'resources/css/landing.css', 'resources/js/app.js'])
 </head>
 
-<body class="font-questrial bg-gray-50 text-gray-800 scroll-smooth">
+<body class="font-questrial">
+    <!-- HERO -->
+    <section class="bg-primary text-white pb-10">
+        <!-- back -->
+        <div class="mx-auto px-8 pt-6 flex flex-col items-center">
+            <!-- Back -->
+            <a href="{{ route('front.all-books') }}" class="self-start flex gap-2 group mb-6">
+                <span
+                    class="-translate-x-5 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">←</span>
+                <p class="-translate-x-5 group-hover:translate-x-0 transition-all duration-300">Return</p>
+            </a>
+        </div>
+        <!-- cover dan judul -->
+        <div class="max-w-5xl mx-auto px-8 pt-6 flex flex-col items-center">
 
-    <section class="max-w-7xl mx-auto px-6 md:px-10 py-8">
+            <!-- Book Cover -->
+            <img src="{{ asset('storage/' . $book->cover) }}" alt="Book"
+                class="w-56 rounded-lg shadow-lg hover:scale-105 transition duration-300" />
 
-        <!-- BACK BUTTON -->
-        <a href="{{ route('front.all-books') }}" class="mb-6 group">
-            <i class="ri-arrow-left-line text-2xl text-primary group-hover:-translate-x-1 transition"></i>
-        </a>
-
-        <!-- TOP DETAIL -->
-        <div class="grid md:grid-cols-2 gap-10 items-start">
-
-            <!-- LEFT IMAGE -->
-            <div class="flex justify-center">
-                <img src="{{ asset('storage/' . $book->cover) }}"
-                    class="w-64 md:w-80 rounded-xl shadow-md hover:scale-105 transition duration-300" />
+            <!-- Title -->
+            <div class="text-center mt-6">
+                <h1 class="text-2xl md:text-3xl">{{ $book->title }}</h1>
+                <p class="text-sm opacity-80 italic">by {{ $book->author }}</p>
+            </div>
+        </div>
+        <div class="flex justify-between mx-auto px-8 items-center">
+            <!-- Badges -->
+            <div class="flex flex-col justify-center gap-2 mt-4">
+                <span class="bg-white text-gray-800 px-6 py-2 rounded-full text-sm">
+                    {{ $book->author }} <span class="text-gray-400 text-xs">Author</span>
+                </span>
+                <span class="bg-white text-gray-800 px-6 py-2 w-fit rounded-full text-sm">
+                    {{ $book->stock }}pcs <span class="text-gray-400 text-xs">Stock</span>
+                </span>
             </div>
 
-            <!-- RIGHT CONTENT -->
-            <div class="space-y-5">
-
-                <div>
-                    <p class="text-sm text-primary font-medium">Self Growth</p>
-
-                    <h1 class="text-3xl md:text-5xl font-semibold leading-tight mt-1">
-                        {{ $book->title }}
-                    </h1>
-
-                    <p class="text-gray-500 mt-2">
-                        by {{ $book->author }} • {{ $book->year }}
-                    </p>
-                </div>
-
-                <!-- STOCK -->
-                @if ($book->stock > 0)
-                    <div
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500/10 text-green-500 text-sm font-medium">
-                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                        Tersedia {{ $book->stock }} stok
-                    </div>
-                @else
-                    <div
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 text-red-500 text-sm font-medium">
-                        <span class="w-2 h-2 bg-red-500 rounded-full"></span>
-                        Stok Habis
-                    </div>
-                @endif
-
-                <!-- DESCRIPTION -->
-                <div>
-                    <h6 class="font-semibold mb-2">About This Book</h6>
-                    <p class="text-gray-600 leading-relaxed">
-                        {{ $book->description }}
-                    </p>
-                </div>
-
-                <!-- BUTTON -->
-                <a href="#loan-form">
+            <!-- CTA -->
+            <div class="mt-6">
+                <a href="#loan-form" class="bg-primary group ">
                     <button
-                        class="w-full md:w-auto mt-4 bg-primary text-white px-6 py-3 rounded-lg font-medium hover:shadow-md hover:scale-[1.02] transition">
-                        Borrow Book →
+                        class="bg-primary text-white border border-white px-5 py-3 rounded-lg shadow-md hover:bg-white hover:text-primary hover:shadow-md hover:px-8 hover:justify-between transition-all duration-300">
+                        Borrow Now →
                     </button>
                 </a>
+            </div>
+        </div>
+    </section>
 
+    <section class="bg-[#f1f1f1] py-10 px-6">
+        <div class="w-full px-8 py-10 bg-white rounded-lg flex justify-between md:flex-row flex-col gap-10">
+            <!-- kiri -->
+            <div class="flex flex-col justify-center h-full">
+                <h2 class="text-2xl">Description</h2>
+                <div class="mt-2">
+                    <h3 class="text-gray-500 text-sm">Author</h3>
+                    <p>{{ $book->author }}</p>
+                </div>
+            </div>
+
+            <!-- kanan -->
+            <div class="max-w-xl">
+                <p class="text-[#756990]">
+                    {{ $book->description }}
+                </p>
             </div>
         </div>
 
-        <!-- FORM -->
-        <form action="{{ route('book.borrow.front', $book->id) }}" method="POST">
-            @csrf
-            <div id="loan-form" class="mt-12 max-w-md bg-white p-6 rounded-xl shadow-sm border">
-                <h2 class="text-xl font-semibold text-primary mb-4">Loan Application</h2>
-
-                <div class="space-y-4">
-
-                    <input type="text" name="name" placeholder="Full Name"
-                        class="w-full px-3 py-2 rounded-md border bg-gray-50 focus:ring-2 focus:ring-primary outline-none" />
-                    @error('name')
-                        <p class="text-red-500 text-xs">{{ $message }}</p>
-                    @enderror
-
-                    <input type="text" name="phone" placeholder="Phone Number"
-                        class="w-full px-3 py-2 rounded-md border bg-gray-50 focus:ring-2 focus:ring-primary outline-none" />
-                    @error('phone')
-                        <p class="text-red-500 text-xs">{{ $message }}</p>
-                    @enderror
-
-                    <select name="duration" placeholder="Loan Duration (Days)"
-                        class="w-full px-3 py-2 rounded-md border bg-gray-50 focus:ring-2 focus:ring-primary outline-none">
-                        <option value="3">3 Days</option>
-                        <option value="7">7 Days</option>
-                        <option value="14">14 Days</option>
-                    </select>
-                    @error('duration')
-                        <p class="text-red-500 text-xs">{{ $message }}</p>
-                    @enderror
-                    <button type="submit"
-                        class="w-full bg-primary text-white py-3 rounded-md font-medium hover:shadow transition">
-                        Apply for Loan
-                    </button>
+        <div class="flex flex-col md:flex-row gap-4 mt-4">
+            <!-- detail -->
+            <div class="px-8 mt-4 md:w-2/3 py-10 bg-white rounded-lg flex justify-between flex-col gap-10">
+                <h2 class="text-2xl">Details</h2>
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-gray-500 text-sm">Author</h3>
+                        <p>{{ $book->author }}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-gray-500 text-sm">Publisher</h3>
+                        <p>{{ $book->publisher }}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-gray-500 text-sm">Year</h3>
+                        <p>{{ $book->year }}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-gray-500 text-sm">Category</h3>
+                        <p>{{ $book->category }}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-gray-500 text-sm">Stock</h3>
+                        <p>{{ $book->stock }}pcs</p>
+                    </div>
                 </div>
             </div>
-        </form>
+
+            <!-- loan form -->
+            <div class="px-8 mt-4 py-10 bg-white rounded-lg flex justify-between flex-col gap-2 md:w-1/3">
+                <h2 class="text-2xl">Loan Application Form</h2>
+                <form action="{{ route('book.borrow.front', $book->id) }}" method="POST">
+                    <div id="loan-form" class="flex flex-col gap-2">
+
+                        <label for="name" class="text-gray-500 font-medium">Full Name</label>
+                        <input type="text" name="name" id="name" placeholder="Your Name"
+                            class="w-full bg-[#f5f5f5] rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary transition-all text-gray-800">
+                        @error('name')
+                            <p class="text-red-500 text-xs">{{ $message }}</p>
+                        @enderror
+
+                        <label for="phone" class="text-gray-500 font-medium">Phone Number</label>
+                        <input type="text" name="phone" id="phone" placeholder="Your Phone Number"
+                            class="w-full bg-[#f5f5f5] rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary transition-all text-gray-800">
+                        @error('phone')
+                            <p class="text-red-500 text-xs">{{ $message }}</p>
+                        @enderror
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                            <div class="flex flex-col gap-2 md:col-span-2">
+                                <label for="duration" class="text-gray-500 font-medium">Duration (Days)</label>
+                                <select type="text" name="duration" id="duration"
+                                    class="w-full bg-[#f5f5f5] rounded-lg px-4 py-4 focus:outline-none focus:ring-2 focus:ring-primary transition-all text-gray-800">
+                                    <option value="3">3 Days</option>
+                                    <option value="7">7 Days</option>
+                                    <option value="14">14 Days</option>
+                                </select>
+                                @error('duration')
+                                    <p class="text-red-500 text-xs">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <button type="submit"
+                                    class="w-full bg-primary text-white font-medium py-3 rounded-md border border-transparent hover:bg-white hover:text-primary hover:border-primary transition-all duration-300 text-center">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
 
     </section>
 
