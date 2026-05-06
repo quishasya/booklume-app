@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Edu+SA+Beginner&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #361DA6;
+    --font-questrial: 'Questrial', sans-serif;
+    --font-urbanist: 'Urbanist', sans-serif;
+    --font-shadows: 'Shadows Into Light', cursive;
+    --font-edu: 'Edu SA Beginner', cursive;
+    --font-didact: 'Didact Gothic', sans-serif;   
+}
+
+@layer components {
+    .no-scrollbar-x::-webkit-scrollbar {
+        display: none;
+    }
+    .underline-nav {
+        @apply absolute h-px w-0 left-0 bottom-9 bg-primary group-hover:w-full transition-all duration-300 ease-out;
+    }
+}
